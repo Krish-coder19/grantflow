@@ -1,0 +1,52 @@
+# ======================================================================
+# FILE: application.yml  -  backend configuration (read by Spring Boot at startup)
+# ${NAME:default} means: use environment variable NAME if set, otherwise the default.
+# server.port            -> backend runs on http://localhost:8080
+# spring.datasource      -> MySQL connection (database 'grantflow' is created if missing)
+# jpa.ddl-auto: update   -> tables are created/updated from the @Entity classes
+# servlet.multipart      -> max upload size (10 MB per file)
+# grantflow.jwt          -> token signing secret and session length (480 min = 8 h)
+# grantflow.cors         -> which frontend URLs may call the API
+# grantflow.storage-dir  -> folder for uploaded documents
+# grantflow.seed-demo-data -> load demo users/call/pool into an empty database
+# ======================================================================
+server:
+  port: 8080
+
+spring:
+  application:
+    name: grantflow
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/grantflow?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+  jpa:
+    hibernate:
+      # Schema is generated from the entity classes (the A6 design class model). Use "validate" in production.
+      ddl-auto: ${DDL_AUTO:update}
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc.time_zone: Asia/Kolkata
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 12MB
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+grantflow:
+  jwt:
+    # Change in production (must be at least 32 characters).
+    secret: ${JWT_SECRET:grantflow-dev-secret-change-me-0123456789abcdef}
+    validity-minutes: 480
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+  storage-dir: ${STORAGE_DIR:./uploads}
+  seed-demo-data: ${SEED_DEMO_DATA:true}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
