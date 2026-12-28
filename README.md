@@ -96,6 +96,26 @@ Configure the backend with environment variables. Development defaults are provi
 | `SEED_DEMO_DATA` | `true` | Seed an empty database with demo data |
 | `DDL_AUTO` | `update` | Hibernate schema mode; use `validate` in production |
 
+### Email notifications (SMTP)
+
+In-app notifications are always created. To additionally email every workflow notification after
+its database change succeeds, set the following before starting the backend:
+
+```bash
+export EMAIL_ENABLED=true
+export SMTP_HOST=smtp.example.com
+export SMTP_PORT=587
+export SMTP_USERNAME=your-smtp-username
+export SMTP_PASSWORD=your-smtp-password
+export SMTP_FROM=no-reply@example.com
+export SMTP_STARTTLS=true
+export APP_URL=http://localhost:5173
+```
+
+Credentials are never stored in the repository. For Gmail, use an app password rather than your
+normal account password; for production, use a transactional email provider and set `APP_URL` to
+the public frontend address.
+
 To reset local demo data, drop the `grantflow` database and restart the API.
 
 ## Quality checks

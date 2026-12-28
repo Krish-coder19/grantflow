@@ -36,6 +36,21 @@ spring:
   jackson:
     serialization:
       write-dates-as-timestamps: false
+  mail:
+    # SMTP is only used when EMAIL_ENABLED=true. Keep credentials in environment variables.
+    host: ${SMTP_HOST:}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: ${SMTP_AUTH:true}
+          starttls:
+            enable: ${SMTP_STARTTLS:true}
+          connectiontimeout: ${SMTP_CONNECTION_TIMEOUT:5000}
+          timeout: ${SMTP_TIMEOUT:5000}
+          writetimeout: ${SMTP_WRITE_TIMEOUT:5000}
 
 grantflow:
   jwt:
@@ -46,6 +61,11 @@ grantflow:
     allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
   storage-dir: ${STORAGE_DIR:./uploads}
   seed-demo-data: ${SEED_DEMO_DATA:true}
+  email:
+    # Set EMAIL_ENABLED=true only after SMTP_HOST, SMTP_USERNAME and SMTP_PASSWORD are configured.
+    enabled: ${EMAIL_ENABLED:false}
+    from: ${SMTP_FROM:no-reply@grantflow.local}
+    app-url: ${APP_URL:http://localhost:5173}
 
 springdoc:
   swagger-ui:
